@@ -14,7 +14,7 @@ const DEFAULT_CMS_DATA = {
     name: "SORA LENSWORKS",
     monogram: "JB GFX",
     founder: "Jyotsna Bhattacharyya",
-    tagline: "Graphic Design • Video Editing",
+    tagline: "AI Agency • Graphic Design • Video Editing",
     phone: "+91 6291152548",
     email: "jyotsna.gfx.2004@gmail.com",
     whatsappNumber: "916291152548",
@@ -24,6 +24,32 @@ const DEFAULT_CMS_DATA = {
     behanceUrl: "https://behance.net/soralensworks",
     yearBadge: "2026 Portfolio →"
   },
+  founders: [
+    {
+      id: "founder-dev",
+      name: "Biplob",
+      role: "Website Developer",
+      badge: "Tech & AI Systems",
+      desc: "Full-stack Websites, Custom Software, Mobile/Web Apps, AI Marketing & Automated Lead Generation.",
+      accent: "blue"
+    },
+    {
+      id: "founder-gd",
+      name: "Jyotsna Bhattacharyya",
+      role: "Graphic Designer",
+      badge: "Design & Visuals",
+      desc: "Commercial Posters, Brand Identity, High-CTR Ad Creatives, Album Art & Luxury Photo Retouching.",
+      accent: "indigo"
+    },
+    {
+      id: "founder-anim",
+      name: "Nizamul",
+      role: "2D Animator",
+      badge: "2D Animation & Ads",
+      desc: "2D Animated Advertising Videos, Character & Explainer Motion, and Visual Brand Storytelling.",
+      accent: "amber"
+    }
+  ],
   security: {
     adminId: "admin",
     password: "Sora@2026"
@@ -38,20 +64,81 @@ const DEFAULT_CMS_DATA = {
     goldAccent: "#D4A338"
   },
   hero: {
-    eyebrow: "SORA LENSWORKS • JYOTSNA BHATTACHARYYA",
-    headline: "Graphic Design &amp; Cinematic Video Editing.",
-    subheadline: "Directed by Jyotsna Bhattacharyya (JB GFX). Bespoke advertising posters, commercial brand visuals &amp; 4K cinematic video post-production.",
+    eyebrow: "SORA LENSWORKS • AI AGENCY & CREATIVE STUDIO",
+    headline: "AI-Powered Digital Growth &amp; Creative Studio.",
+    subheadline: "Websites, Custom Software, Apps, 2D Animation Ad Videos, AI Marketing, Lead Collection, Graphic Design &amp; 4K Video Editing — everything to scale your business.",
     ctaPrimary: "View Our Work ↓",
     ctaSecondary: "Chat on WhatsApp",
     stats: [
       { number: "150+", label: "Commercial Deliveries" },
-      { number: "4.9 ★", label: "Client Rating" },
+      { number: "18+", label: "AI & Creative Services" },
       { number: "48h", label: "Rapid Turnaround" },
-      { number: "100%", label: "Precision Craft" }
+      { number: "3", label: "Core Co-Founders" }
     ]
   },
-  // Exact 12 Hardcoded Real Disciplines
+  // 18 Disciplines: 6 AI Agency & Tech + 6 Graphic Design + 6 Video Editing
   services: [
+    // 6 AI Agency & Tech Services
+    {
+      id: "srv-website",
+      title: "Website Development",
+      category: "ai-agency",
+      categoryLabel: "AI Agency & Tech",
+      desc: "High-converting business websites, e-commerce stores, and interactive agency portals engineered for speed and SEO.",
+      deliverables: "Responsive Website, SEO Setup, Admin CMS & Deployment",
+      tools: "HTML5, Tailwind, React, Next.js, AI Workflows",
+      turnaround: "3 - 7 Days"
+    },
+    {
+      id: "srv-software",
+      title: "Software Development",
+      category: "ai-agency",
+      categoryLabel: "AI Agency & Tech",
+      desc: "Custom business software, CRM dashboards, billing systems, and AI-powered workflow automation tools.",
+      deliverables: "Custom Web/Desktop Software, Database & Admin Control",
+      tools: "Node.js, Python, Cloud APIs, AI Agents",
+      turnaround: "1 - 3 Weeks"
+    },
+    {
+      id: "srv-app",
+      title: "App Development",
+      category: "ai-agency",
+      categoryLabel: "AI Agency & Tech",
+      desc: "Modern Android, iOS, and cross-platform business apps with smooth UI, notifications, and scalable backends.",
+      deliverables: "Production Mobile/Web App Build & Store-Ready Assets",
+      tools: "React Native, Flutter, Firebase, REST APIs",
+      turnaround: "2 - 4 Weeks"
+    },
+    {
+      id: "srv-2d-anim",
+      title: "2D Animation Ad Videos",
+      category: "ai-agency",
+      categoryLabel: "AI Agency & Tech",
+      desc: "Engaging 2D animated commercial advertisements, explainer videos, and character-driven brand stories.",
+      deliverables: "Full HD / 4K 2D Animated Ad Video + Sound Design",
+      tools: "After Effects, Animate, Illustrator, AI Storyboarding",
+      turnaround: "3 - 5 Days"
+    },
+    {
+      id: "srv-ai-marketing",
+      title: "AI Marketing",
+      category: "ai-agency",
+      categoryLabel: "AI Agency & Tech",
+      desc: "Data-driven AI marketing campaigns, automated ad creatives, funnel optimization, and multi-channel growth.",
+      deliverables: "Campaign Strategy, Ad Creatives & Automated Funnels",
+      tools: "Meta Ads, Google Ads, AI Analytics & Copy Engines",
+      turnaround: "Ongoing / 48h Setup"
+    },
+    {
+      id: "srv-ai-leads",
+      title: "AI Lead Collection & Automation",
+      category: "ai-agency",
+      categoryLabel: "AI Agency & Tech",
+      desc: "Automated AI lead capture, smart WhatsApp/CRM qualification, and end-to-end business process automation.",
+      deliverables: "Automated Lead Pipeline, WhatsApp Bot & CRM Sync",
+      tools: "AI Agents, Webhooks, Make/n8n, WhatsApp Cloud",
+      turnaround: "2 - 4 Days"
+    },
     // 6 Graphic Design Services
     {
       id: "srv-poster",
@@ -182,7 +269,7 @@ const DEFAULT_CMS_DATA = {
 // ========================================================
 // 2. CMS STATE MANAGER (LOCAL STORAGE PERSISTENCE)
 // ========================================================
-const CMS_STORAGE_KEY = "soralensworks_cms_v4";
+const CMS_STORAGE_KEY = "soralensworks_cms_v5";
 
 function loadCMSData() {
   try {
@@ -191,6 +278,7 @@ function loadCMSData() {
       const parsed = JSON.parse(raw);
       return {
         brand: { ...DEFAULT_CMS_DATA.brand, ...(parsed.brand || {}) },
+        founders: Array.isArray(parsed.founders) && parsed.founders.length > 0 ? parsed.founders : DEFAULT_CMS_DATA.founders,
         security: { ...DEFAULT_CMS_DATA.security, ...(parsed.security || {}) },
         theme: { ...DEFAULT_CMS_DATA.theme, ...(parsed.theme || {}) },
         hero: { ...DEFAULT_CMS_DATA.hero, ...(parsed.hero || {}) },
@@ -296,6 +384,14 @@ function isAdminAuthenticated() {
   return sessionStorage.getItem("sora_admin_auth") === "true";
 }
 
+window.openAdminModal = function() {
+  if (isAdminAuthenticated()) {
+    switchView("admin");
+  } else {
+    openAdminLoginModal();
+  }
+};
+
 function openAdminLoginModal() {
   const modal = document.getElementById("admin-login-modal");
   if (modal) {
@@ -307,11 +403,27 @@ function openAdminLoginModal() {
       userField.focus();
     }
     const passField = document.getElementById("login-password");
-    if (passField) passField.value = "";
+    if (passField) {
+      passField.value = "";
+      passField.type = "password";
+    }
     const errEl = document.getElementById("login-error-msg");
     if (errEl) errEl.classList.add("hidden");
   }
 }
+
+window.toggleLoginPassword = function() {
+  const passField = document.getElementById("login-password");
+  const eyeIcon = document.getElementById("login-pass-eye");
+  if (!passField) return;
+  if (passField.type === "password") {
+    passField.type = "text";
+    if (eyeIcon) eyeIcon.textContent = "Hide";
+  } else {
+    passField.type = "password";
+    if (eyeIcon) eyeIcon.textContent = "Show";
+  }
+};
 
 function closeAdminLoginModal() {
   const modal = document.getElementById("admin-login-modal");
@@ -323,21 +435,23 @@ function closeAdminLoginModal() {
 
 window.handleAdminLogin = function(e) {
   if (e) e.preventDefault();
-  const userInput = document.getElementById("login-username")?.value.trim();
-  const passInput = document.getElementById("login-password")?.value;
+  const userInput = (document.getElementById("login-username")?.value || "").trim();
+  const passInput = (document.getElementById("login-password")?.value || "").trim();
   const errEl = document.getElementById("login-error-msg");
   const cardEl = document.getElementById("login-card");
 
   const sec = window.CMS_DATA.security || { adminId: "admin", password: "Sora@2026" };
+  const expectedId = (sec.adminId || "admin").trim().toLowerCase();
+  const expectedPass = (sec.password || "Sora@2026").trim();
 
-  if (userInput === sec.adminId && passInput === sec.password) {
+  if (userInput.toLowerCase() === expectedId && passInput === expectedPass) {
     sessionStorage.setItem("sora_admin_auth", "true");
     closeAdminLoginModal();
     switchView("admin");
     showToast("Welcome to SORA LENSWORKS Admin CMS!");
   } else {
     if (errEl) {
-      errEl.textContent = "Invalid Admin ID or Password. Access Denied.";
+      errEl.textContent = "Invalid Admin ID or Password. Please check and try again.";
       errEl.classList.remove("hidden");
     }
     if (cardEl) {
@@ -447,6 +561,8 @@ function renderAllViews() {
   renderHeroSection();
   renderPortfolioSection();
   renderInteractiveDossier();
+  renderServicesDirectory();
+  renderFoundersSection();
   renderBriefServicePills();
 }
 
@@ -532,22 +648,22 @@ window.switchHeroSpecialty = function(type) {
 };
 
 // ========================================================
-// 7. BESPOKE INTERACTIVE SERVICE DOSSIER (NON-GENERIC LEDGER)
+// 7. BESPOKE INTERACTIVE SERVICE DOSSIER (3-PILLAR AGENCY)
 // ========================================================
-let activeDossierCategory = "graphic-design";
-let selectedServiceId = "srv-poster";
+let activeDossierCategory = "ai-agency";
+let selectedServiceId = "srv-website";
 
 function renderInteractiveDossier() {
   const ledgerList = document.getElementById("dossier-ledger-list");
   const previewStage = document.getElementById("dossier-preview-stage");
   if (!ledgerList || !previewStage) return;
 
-  const services = window.CMS_DATA.services;
+  const services = window.CMS_DATA.services || [];
   const filtered = services.filter(s => s.category === activeDossierCategory);
 
   // Set default selected service if not present in current category
   if (!filtered.some(s => s.id === selectedServiceId)) {
-    selectedServiceId = filtered[0]?.id || "srv-poster";
+    selectedServiceId = filtered[0]?.id || "srv-website";
   }
 
   // Render Ledger List
@@ -556,14 +672,14 @@ function renderInteractiveDossier() {
     const num = (idx + 1).toString().padStart(2, "0");
     return `
       <div 
-        class="dossier-item cursor-pointer py-4 px-3 flex items-center justify-between rounded-xl ${isSelected ? 'active-dossier bg-blue-50/80 font-black text-blue-900' : 'text-slate-800'}"
+        class="dossier-item cursor-pointer py-3.5 px-3.5 flex items-center justify-between rounded-2xl transition-all ${isSelected ? 'active-dossier bg-[#0E2A4A] text-white shadow-md' : 'text-slate-800 hover:bg-blue-50/70'}"
         onclick="selectDossierService('${s.id}')"
       >
-        <div class="flex items-center gap-3">
-          <span class="text-xs font-mono font-bold text-blue-600">${num}</span>
-          <span class="text-sm font-extrabold tracking-tight">${s.title}</span>
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="text-xs font-mono font-bold ${isSelected ? 'text-amber-300' : 'text-blue-600'} shrink-0">${num}</span>
+          <span class="text-sm font-extrabold tracking-tight truncate">${s.title}</span>
         </div>
-        <svg class="w-4 h-4 text-blue-600 transform transition-transform ${isSelected ? 'translate-x-1' : 'opacity-30'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 shrink-0 transform transition-transform ${isSelected ? 'text-amber-300 translate-x-1' : 'text-slate-400 opacity-60'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
         </svg>
       </div>
@@ -571,13 +687,25 @@ function renderInteractiveDossier() {
   }).join("");
 
   // Render Active Service Technical Dossier Preview
-  const currentService = services.find(s => s.id === selectedServiceId) || services[0];
+  const currentService = services.find(s => s.id === selectedServiceId) || filtered[0] || services[0];
   if (currentService) {
     const isVe = currentService.category === "video-editing";
+    const isAi = currentService.category === "ai-agency";
+    const badgeClass = isAi
+      ? "bg-amber-50 text-amber-800 border border-amber-200"
+      : isVe
+        ? "bg-indigo-50 text-indigo-700 border border-indigo-200"
+        : "bg-blue-50 text-blue-700 border border-blue-200";
+    const btnClass = isAi
+      ? "bg-[#0E2A4A] hover:bg-[#1B56A8]"
+      : isVe
+        ? "bg-indigo-600 hover:bg-indigo-700"
+        : "bg-blue-600 hover:bg-blue-700";
+
     previewStage.innerHTML = `
-      <div class="glass-luxury-card rounded-3xl p-6 sm:p-8 space-y-6">
-        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-          <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider ${isVe ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-blue-50 text-blue-700 border border-blue-200'}">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-blue-100/90 shadow-lg shadow-blue-900/5 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider ${badgeClass}">
             ${currentService.categoryLabel}
           </span>
           <span class="text-xs font-mono font-bold text-slate-500 flex items-center gap-1.5">
@@ -586,7 +714,7 @@ function renderInteractiveDossier() {
         </div>
 
         <div class="space-y-2">
-          <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          <h3 class="text-2xl sm:text-3xl font-black text-[#0E2A4A] tracking-tight">
             ${currentService.title}
           </h3>
           <p class="text-sm text-slate-600 leading-relaxed">
@@ -594,22 +722,22 @@ function renderInteractiveDossier() {
           </p>
         </div>
 
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-          <div class="text-[11px] font-black uppercase tracking-wider text-slate-500">Technical Specifications:</div>
+        <div class="p-4 rounded-2xl bg-[#F4F8FF] border border-blue-100 space-y-3">
+          <div class="text-[11px] font-black uppercase tracking-wider text-blue-800">Scope &amp; Technical Deliverables:</div>
           <div class="text-xs font-semibold text-slate-800 flex items-start gap-2">
             <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
             <span>Deliverables: <strong>${currentService.deliverables || 'Master Production Files'}</strong></span>
           </div>
           <div class="text-xs font-semibold text-slate-800 flex items-start gap-2">
             <svg class="w-4 h-4 text-blue-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            <span>Software Arsenal: <strong>${currentService.tools || 'Adobe CC / DaVinci Resolve'}</strong></span>
+            <span>Stack &amp; Tools: <strong>${currentService.tools || 'AI Stack / Adobe CC'}</strong></span>
           </div>
         </div>
 
-        <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
+        <div class="pt-1 flex flex-col sm:flex-row items-center gap-3">
           <button 
             onclick="bookService('${currentService.title.replace(/'/g, "\\'")}')" 
-            class="w-full sm:w-auto px-7 py-3.5 rounded-full font-black text-xs uppercase tracking-wider text-white ${isVe ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-blue-600 hover:bg-blue-700'} transition-all shadow-md flex items-center justify-center gap-2"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-full font-black text-xs uppercase tracking-wider text-white ${btnClass} transition-all shadow-md flex items-center justify-center gap-2"
           >
             <span>Book This Service on WhatsApp &rarr;</span>
           </button>
@@ -632,23 +760,104 @@ window.selectDossierService = function(sid) {
 
 window.switchDossierCategory = function(cat) {
   activeDossierCategory = cat;
-  const btnGd = document.getElementById("dossier-tab-gd");
-  const btnVe = document.getElementById("dossier-tab-ve");
+  const tabs = [
+    { id: "dossier-tab-ai", cat: "ai-agency" },
+    { id: "dossier-tab-gd", cat: "graphic-design" },
+    { id: "dossier-tab-ve", cat: "video-editing" }
+  ];
 
-  if (cat === "graphic-design") {
-    btnGd?.classList.add("bg-[#0A2540]", "text-white");
-    btnGd?.classList.remove("text-slate-600", "bg-transparent");
-    btnVe?.classList.remove("bg-[#0A2540]", "text-white");
-    btnVe?.classList.add("text-slate-600", "bg-transparent");
-  } else {
-    btnVe?.classList.add("bg-[#0A2540]", "text-white");
-    btnVe?.classList.remove("text-slate-600", "bg-transparent");
-    btnGd?.classList.remove("bg-[#0A2540]", "text-white");
-    btnGd?.classList.add("text-slate-600", "bg-transparent");
-  }
+  tabs.forEach(t => {
+    const el = document.getElementById(t.id);
+    if (!el) return;
+    if (t.cat === cat) {
+      el.classList.add("bg-[#0E2A4A]", "text-white", "shadow-sm");
+      el.classList.remove("text-slate-600", "bg-transparent");
+    } else {
+      el.classList.remove("bg-[#0E2A4A]", "text-white", "shadow-sm");
+      el.classList.add("text-slate-600", "bg-transparent");
+    }
+  });
 
   renderInteractiveDossier();
 };
+
+function renderServicesDirectory() {
+  const aiList = document.getElementById("services-ai-list");
+  const gdList = document.getElementById("services-gd-list");
+  const veList = document.getElementById("services-ve-list");
+  const services = window.CMS_DATA.services || [];
+
+  const renderItem = (s) => `
+    <div class="p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-blue-300 hover:shadow-md transition-all flex flex-col justify-between gap-3">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <h4 class="text-sm font-black text-[#0E2A4A]">${s.title}</h4>
+          <span class="text-[10px] font-mono font-bold text-slate-500 shrink-0">${s.turnaround || '48h'}</span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">${s.desc}</p>
+      </div>
+      <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+        <span class="text-[10px] font-bold text-slate-500 truncate max-w-[65%]">${s.deliverables || ''}</span>
+        <button onclick="bookService('${s.title.replace(/'/g, "\\'")}')" class="text-[11px] font-black text-blue-700 hover:text-blue-900 shrink-0">
+          Book &rarr;
+        </button>
+      </div>
+    </div>
+  `;
+
+  if (aiList) aiList.innerHTML = services.filter(s => s.category === "ai-agency").map(renderItem).join("");
+  if (gdList) gdList.innerHTML = services.filter(s => s.category === "graphic-design").map(renderItem).join("");
+  if (veList) veList.innerHTML = services.filter(s => s.category === "video-editing").map(renderItem).join("");
+}
+
+function renderFoundersSection() {
+  const container = document.getElementById("founders-grid");
+  if (!container) return;
+  const founders = window.CMS_DATA.founders || DEFAULT_CMS_DATA.founders;
+
+  container.innerHTML = founders.map((f, idx) => {
+    const initial = (f.name || "S").charAt(0).toUpperCase();
+    const accentMap = {
+      blue: "from-[#0E2A4A] to-[#1B56A8] text-white",
+      indigo: "from-indigo-700 to-blue-600 text-white",
+      amber: "from-amber-600 to-amber-500 text-white"
+    };
+    const avatarGrad = accentMap[f.accent] || accentMap.blue;
+    const num = (idx + 1).toString().padStart(2, "0");
+
+    return `
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-blue-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${avatarGrad} flex items-center justify-center font-black text-lg shadow-md">
+              ${initial}
+            </div>
+            <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#EDF4FF] text-[#1B56A8] border border-blue-200/70">
+              Co-Founder ${num}
+            </span>
+          </div>
+
+          <h3 class="text-xl font-black text-[#0E2A4A] tracking-tight leading-snug">
+            ${f.name}
+          </h3>
+          <div class="text-xs font-extrabold text-[#1B56A8] mt-0.5 mb-3">
+            (${f.role})
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            ${f.desc}
+          </p>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-500">
+          <span>${f.badge || f.role}</span>
+          <span class="text-emerald-600 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active Lead
+          </span>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
 
 // ========================================================
 // 8. REAL PORTFOLIO (ZERO FAKE DEMOS)
@@ -679,6 +888,14 @@ window.scrollToWork = function() {
   } else {
     switchView("work");
   }
+};
+
+window.scrollToSection = function(sectionId) {
+  switchView("home");
+  setTimeout(() => {
+    const el = document.getElementById(sectionId);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  }, 60);
 };
 
 function renderPortfolioSection() {
@@ -1241,11 +1458,16 @@ window.saveServiceFromAdmin = function(e) {
   const deliverables = getVal("adm-srv-deliverables") || "Production Files";
 
   const existingIdx = window.CMS_DATA.services.findIndex(s => s.id === sid);
+  const categoryLabelMap = {
+    "ai-agency": "AI Agency & Tech",
+    "graphic-design": "Graphic Design",
+    "video-editing": "Video Editing"
+  };
   const newSrvObj = {
     id: sid,
     title,
     category,
-    categoryLabel: category === "graphic-design" ? "Graphic Design" : "Video Editing",
+    categoryLabel: categoryLabelMap[category] || "Graphic Design",
     desc,
     deliverables
   };

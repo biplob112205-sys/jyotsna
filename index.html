@@ -242,7 +242,7 @@
     <header class="sticky top-3 z-40 px-3 sm:px-6 transition-all duration-300">
       <div class="floating-header-capsule max-w-5xl mx-auto px-4 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between">
         
-        <!-- Brand Signature with Real Sent Logo -->
+        <!-- Brand Signature -->
         <a href="#home" class="nav-brand-link flex items-center gap-3 group py-0.5">
           <img 
             src="assets/sora-logo-full.jpg" 
@@ -250,24 +250,27 @@
             class="hidden sm:block h-9 w-9 sm:h-10 sm:w-10 rounded-xl object-cover transition-transform group-hover:scale-105 shadow-sm border border-slate-800" 
           />
           <div class="flex flex-col">
-            <span class="text-sm sm:text-base font-black tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors leading-tight cms-brand-name">
+            <span class="text-sm sm:text-base font-black tracking-tight text-[#0E2A4A] group-hover:text-[#1B56A8] transition-colors leading-tight cms-brand-name">
               SORA LENSWORKS
             </span>
-            <span class="text-[9px] sm:text-[10px] font-bold tracking-wider uppercase text-blue-700">
-              <span class="cms-brand-founder">Jyotsna Bhattacharyya</span> • <span class="cms-brand-monogram">JB GFX</span>
+            <span class="text-[9px] sm:text-[10px] font-bold tracking-wider uppercase text-[#1B56A8]">
+              AI Agency &bull; <span class="cms-brand-monogram">JB GFX</span>
             </span>
           </div>
         </a>
 
-        <!-- Exactly 3 Core Navigation Tabs -->
-        <nav class="hidden md:flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-extrabold text-slate-700">
-          <button class="nav-tab-btn hover:text-blue-600 transition-colors px-3 py-1.5 rounded-full" data-target-view="work">
+        <!-- Core Navigation Tabs -->
+        <nav class="hidden md:flex items-center gap-1 text-xs sm:text-sm font-extrabold text-slate-700">
+          <button class="nav-tab-btn hover:text-[#1B56A8] transition-colors px-3 py-1.5 rounded-full" data-target-view="work">
             Work
           </button>
-          <button class="nav-tab-btn hover:text-blue-600 transition-colors px-3 py-1.5 rounded-full" data-target-view="services">
-            Services
+          <button class="nav-tab-btn hover:text-[#1B56A8] transition-colors px-3 py-1.5 rounded-full" data-target-view="services">
+            AI &amp; Services
           </button>
-          <button class="nav-tab-btn hover:text-blue-600 transition-colors px-3 py-1.5 rounded-full" data-target-view="contact">
+          <button onclick="scrollToSection('founders-section')" class="hover:text-[#1B56A8] transition-colors px-3 py-1.5 rounded-full">
+            Founders
+          </button>
+          <button class="nav-tab-btn hover:text-[#1B56A8] transition-colors px-3 py-1.5 rounded-full" data-target-view="contact">
             Contact
           </button>
         </nav>
@@ -310,6 +313,9 @@
         <button class="nav-tab-btn block w-full text-left text-sm font-extrabold text-slate-800 py-2 border-b border-slate-100" data-target-view="services">
           Services Directory
         </button>
+        <button onclick="scrollToSection('founders-section')" class="block w-full text-left text-sm font-extrabold text-slate-800 py-2 border-b border-slate-100">
+          Co-Founders
+        </button>
         <button class="nav-tab-btn block w-full text-left text-sm font-extrabold text-slate-800 py-2 border-b border-slate-100" data-target-view="contact">
           Contact &amp; Brief Builder
         </button>
@@ -327,132 +333,99 @@
          ======================================================== -->
     <div id="view-home" class="page-view">
       
-      <!-- HERO SECTION (CLEAN, MINIMAL & ULTRA-LUXURIOUS STUDIO CANVAS) -->
-      <section class="relative pt-12 pb-16 md:pt-16 md:pb-20 bg-gradient-to-b from-[#EDF4FF]/50 via-white to-white overflow-hidden text-center">
+      <!-- HERO SECTION (COHESIVE ICE-BLUE EDITORIAL AI AGENCY CANVAS) -->
+      <section class="relative pt-10 pb-14 md:pt-16 md:pb-20 hero-editorial-mesh overflow-hidden">
         
-        <!-- Soft, subtle ambient luminous backdrop -->
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-gradient-to-b from-blue-200/25 via-sky-100/30 to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-4xl mx-auto">
+            <!-- 1. Sleek Minimal Eyebrow Tag -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-blue-200/80 text-[11px] sm:text-xs font-extrabold tracking-wider text-[#1B56A8] uppercase shadow-xs mb-5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span id="hero-eyebrow">SORA LENSWORKS &bull; AI AGENCY &amp; CREATIVE STUDIO</span>
+            </div>
 
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <!-- 1. Sleek Minimal Eyebrow Tag -->
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/60 text-xs font-bold tracking-wider text-blue-700 uppercase shadow-xs mb-4">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span id="hero-eyebrow">SORA LENSWORKS • JYOTSNA BHATTACHARYYA</span>
-          </div>
+            <!-- 2. Master Headline -->
+            <h1 id="hero-headline" class="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0E2A4A] tracking-[-0.03em] leading-[1.08] mx-auto">
+              AI-Powered Digital Growth &amp; Creative Studio.
+            </h1>
 
-          <!-- 2. Master Headline: Bold, Confident & Concise (No Overcrowding) -->
-          <h1 id="hero-headline" class="text-3xl sm:text-6xl lg:text-7xl font-black text-slate-900 tracking-[-0.03em] leading-[1.08] max-w-4xl mx-auto">
-            Graphic Design &amp; Cinematic Video Editing.
-          </h1>
+            <!-- 3. Subheadline -->
+            <p id="hero-subheadline" class="text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-medium mt-4">
+              Websites, Custom Software, Apps, 2D Animation Ad Videos, AI Marketing, Lead Collection, Graphic Design &amp; 4K Video Editing — everything to scale your business.
+            </p>
 
-          <!-- 3. Subheadline: Clean & Readable -->
-          <p id="hero-subheadline" class="text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal mt-4">
-            Directed by Jyotsna Bhattacharyya (JB GFX). High-converting advertising posters, brand visuals &amp; 4K cinematic video post-production.
-          </p>
+            <!-- 4. Clean Dual Conversion Action -->
+            <div class="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+              <a 
+                href="https://wa.me/916291152548?text=Hello%20SORA%20LENSWORKS!%20I%20would%20like%20to%20discuss%20an%20AI%20Agency%20or%20Creative%20project." 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="btn-whatsapp-pill inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-black text-xs uppercase tracking-wider text-white shadow-lg hover:shadow-xl transition-all cms-whatsapp-link"
+              >
+                <svg class="w-4 h-4 fill-white shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.01L7.55 18.83L4.44 19.65L5.27 16.61L5.07 16.3C4.24 14.98 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.69 12.04 3.69C14.24 3.69 16.31 4.55 17.86 6.11C19.42 7.66 20.28 9.73 20.27 11.92C20.28 16.46 16.58 20.15 12.04 20.15ZM16.56 14.41C16.31 14.29 15.1 13.69 14.88 13.61C14.65 13.53 14.49 13.49 14.32 13.74C14.16 13.99 13.69 14.54 13.55 14.7C13.41 14.87 13.26 14.89 13.01 14.77C12.76 14.64 11.96 14.38 11.01 13.53C10.27 12.87 9.77 12.06 9.63 11.81C9.48 11.56 9.61 11.43 9.74 11.3C9.85 11.19 9.99 11.01 10.11 10.86C10.24 10.71 10.28 10.61 10.36 10.45C10.44 10.28 10.4 10.14 10.34 10.02C10.28 9.9 9.79 8.69 9.58 8.2C9.38 7.72 9.18 7.79 9.02 7.78C8.88 7.77 8.71 7.77 8.55 7.77C8.38 7.77 8.12 7.83 7.89 8.08C7.66 8.33 7.02 8.93 7.02 10.15C7.02 11.38 7.91 12.56 8.03 12.73C8.16 12.89 9.79 15.4 12.27 16.47C12.86 16.73 13.32 16.88 13.68 17C14.27 17.18 14.81 17.16 15.24 17.09C15.72 17.02 16.71 16.49 16.92 15.9C17.12 15.31 17.12 14.8 17.06 14.7C17 14.59 16.81 14.53 16.56 14.41Z"/>
+                </svg>
+                <span>Start Project on WhatsApp</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-200 animate-ping"></span>
+              </a>
 
-          <!-- 4. Clean Dual Conversion Action -->
-          <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
-            <a 
-              href="https://wa.me/916291152548?text=Hello%20Jyotsna!%20I%20would%20like%20to%20discuss%20a%20project%20with%20SORA%20LENSWORKS." 
-              target="_blank" 
-              rel="noopener noreferrer"
-              class="btn-whatsapp-pill inline-flex items-center gap-2.5 px-7 py-3 rounded-full font-black text-xs uppercase tracking-wider text-white shadow-lg hover:shadow-xl transition-all cms-whatsapp-link"
-            >
-              <svg class="w-4 h-4 fill-white shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.01L7.55 18.83L4.44 19.65L5.27 16.61L5.07 16.3C4.24 14.98 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.69 12.04 3.69C14.24 3.69 16.31 4.55 17.86 6.11C19.42 7.66 20.28 9.73 20.27 11.92C20.28 16.46 16.58 20.15 12.04 20.15ZM16.56 14.41C16.31 14.29 15.1 13.69 14.88 13.61C14.65 13.53 14.49 13.49 14.32 13.74C14.16 13.99 13.69 14.54 13.55 14.7C13.41 14.87 13.26 14.89 13.01 14.77C12.76 14.64 11.96 14.38 11.01 13.53C10.27 12.87 9.77 12.06 9.63 11.81C9.48 11.56 9.61 11.43 9.74 11.3C9.85 11.19 9.99 11.01 10.11 10.86C10.24 10.71 10.28 10.61 10.36 10.45C10.44 10.28 10.4 10.14 10.34 10.02C10.28 9.9 9.79 8.69 9.58 8.2C9.38 7.72 9.18 7.79 9.02 7.78C8.88 7.77 8.71 7.77 8.55 7.77C8.38 7.77 8.12 7.83 7.89 8.08C7.66 8.33 7.02 8.93 7.02 10.15C7.02 11.38 7.91 12.56 8.03 12.73C8.16 12.89 9.79 15.4 12.27 16.47C12.86 16.73 13.32 16.88 13.68 17C14.27 17.18 14.81 17.16 15.24 17.09C15.72 17.02 16.71 16.49 16.92 15.9C17.12 15.31 17.12 14.8 17.06 14.7C17 14.59 16.81 14.53 16.56 14.41Z"/>
-              </svg>
-              <span>Chat on WhatsApp</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-200 animate-ping"></span>
-            </a>
-
-            <button 
-              onclick="scrollToWork()"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-full font-extrabold text-xs uppercase tracking-wider text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 shadow-sm hover:shadow-md transition-all"
-            >
-              <span>View Our Work ↓</span>
-            </button>
-          </div>
-
-          <!-- 5. Single Pristine Centerpiece Showcase (Real SORA Brand Artwork) - Desktop & Tablet Only -->
-          <div class="hidden sm:block mt-10 sm:mt-12 max-w-3xl mx-auto">
-            <div class="relative bg-white/80 backdrop-blur-xl rounded-3xl p-3 sm:p-4 border border-blue-100 shadow-xl space-y-3">
-              
-              <!-- Clean High-Def Brand Presentation Screen -->
-              <div class="relative w-full aspect-[16/9] sm:aspect-[2/1] rounded-2xl overflow-hidden bg-slate-950 shadow-inner flex items-center justify-center group">
-                <img 
-                  src="assets/sora-logo-full.jpg" 
-                  alt="SORA LENSWORKS Master Brand Artwork" 
-                  class="w-full h-full object-contain p-4 sm:p-6 transition-transform duration-700 group-hover:scale-105" 
-                />
-                
-                <!-- Bottom Ambient Pill Details -->
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent flex items-end justify-between p-4 sm:p-5 pointer-events-none">
-                  <div class="text-left">
-                    <span class="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-widest">Brand Monogram</span>
-                    <div class="text-white text-base sm:text-lg font-black">JB GFX • SORA LENSWORKS</div>
-                  </div>
-                  <div class="text-right">
-                    <span class="text-[10px] font-mono font-bold text-slate-400 uppercase">Dual Disciplines</span>
-                    <div class="text-sky-300 text-xs sm:text-sm font-extrabold">Graphic Design &amp; Video Editing</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Clean Interactive Specialty Toggles & Live Badges -->
-              <div class="pt-2 px-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-100">
-                <div class="flex items-center gap-2">
-                  <button 
-                    id="hero-toggle-gd" 
-                    onclick="switchHeroSpecialty('gd')"
-                    class="px-4 py-1.5 rounded-full text-xs font-bold bg-blue-50 text-blue-800 hover:bg-blue-100 transition-colors border border-blue-200/60"
-                  >
-                    ✦ Graphic Design (6)
-                  </button>
-                  <button 
-                    id="hero-toggle-ve" 
-                    onclick="switchHeroSpecialty('ve')"
-                    class="px-4 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors border border-slate-200/60"
-                  >
-                    ✦ Video Editing (6)
-                  </button>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2 text-xs">
-                  <div id="hero-badge-1" class="px-3 py-1 rounded-full bg-blue-50/70 border border-blue-200/60 text-slate-800 font-semibold text-xs">
-                    <span class="text-blue-600 font-black">✦ GRAPHIC ARCHITECTURE</span> • Posters &amp; Ad Systems
-                  </div>
-                  <div id="hero-badge-2" class="px-3 py-1 rounded-full bg-indigo-50/70 border border-indigo-200/60 text-slate-800 font-semibold text-xs">
-                    <span class="text-indigo-600 font-black">✦ VIDEO DIRECTION</span> • 4K LOG &amp; AI Documentaries
-                  </div>
-                </div>
-              </div>
-
+              <button 
+                onclick="scrollToSection('services-showcase')"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-extrabold text-xs uppercase tracking-wider text-[#0E2A4A] bg-white hover:bg-blue-50 border border-blue-200/80 shadow-sm hover:shadow-md transition-all"
+              >
+                <span>Explore AI &amp; Creative Services &darr;</span>
+              </button>
             </div>
           </div>
 
-          
-          <!-- Mobile Only: Sleek Discipline Bar (Replaces cramped dark box & unreadable logo on phones) -->
-          <div class="sm:hidden mt-6 flex flex-wrap items-center justify-center gap-2 px-2">
-            <button 
-              onclick="scrollToWork()"
-              class="px-4 py-2 rounded-full text-xs font-bold bg-blue-50/90 text-blue-800 border border-blue-200/80 shadow-2xs flex items-center gap-1.5 active:scale-95 transition-transform"
-            >
-              <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-              <span>6 Graphic Design Services</span>
-            </button>
-            <button 
-              onclick="scrollToWork()"
-              class="px-4 py-2 rounded-full text-xs font-bold bg-indigo-50/90 text-indigo-800 border border-indigo-200/80 shadow-2xs flex items-center gap-1.5 active:scale-95 transition-transform"
-            >
-              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
-              <span>6 Video Editing Services</span>
-            </button>
+          <!-- 5. Clean 3-Pillar Agency Bento Cards (Desktop & Mobile Native) -->
+          <div class="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <!-- Pillar 1: AI Agency & Tech -->
+            <div onclick="switchDossierCategory('ai-agency'); scrollToSection('services-showcase');" class="cursor-pointer bg-white/90 backdrop-blur-md rounded-3xl p-6 border border-blue-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all group">
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-[#0E2A4A] text-amber-300 flex items-center justify-center shadow-sm">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">AI Agency</span>
+              </div>
+              <h3 class="text-lg font-black text-[#0E2A4A] group-hover:text-[#1B56A8] transition-colors">Websites, Software &amp; AI</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Websites, custom software, mobile apps, AI marketing &amp; automated lead collection for modern businesses.
+              </p>
+            </div>
+
+            <!-- Pillar 2: Graphic Design -->
+            <div onclick="switchDossierCategory('graphic-design'); scrollToSection('services-showcase');" class="cursor-pointer bg-white/90 backdrop-blur-md rounded-3xl p-6 border border-blue-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all group">
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-[#1B56A8] text-white flex items-center justify-center shadow-sm">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                </div>
+                <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Graphic Design</span>
+              </div>
+              <h3 class="text-lg font-black text-[#0E2A4A] group-hover:text-[#1B56A8] transition-colors">Posters, Ads &amp; Branding</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                High-converting marketing posters, billboards, album art, ad creatives &amp; luxury wedding retouching.
+              </p>
+            </div>
+
+            <!-- Pillar 3: 2D Animation & Video -->
+            <div onclick="switchDossierCategory('video-editing'); scrollToSection('services-showcase');" class="cursor-pointer bg-white/90 backdrop-blur-md rounded-3xl p-6 border border-blue-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all group">
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                </div>
+                <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Video &amp; 2D</span>
+              </div>
+              <h3 class="text-lg font-black text-[#0E2A4A] group-hover:text-[#1B56A8] transition-colors">2D Animation &amp; 4K Video</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                2D animated ad commercials, AI ads, cinematic edits, podcasts, motion graphics &amp; AI documentaries.
+              </p>
+            </div>
           </div>
 
           <!-- 6. Studio Stats Horizontal Ribbon (Clean & Airy) -->
-          <div id="hero-stats-container" class="mt-10 sm:mt-12 max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4 text-left">
-            <!-- Dynamically populated via app.js with clean minimal cards -->
+          <div id="hero-stats-container" class="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-left">
+            <!-- Dynamically populated via app.js -->
           </div>
 
         </div>
@@ -571,34 +544,41 @@
         </div>
       </section>
 
-      <!-- MASTER CREATIVE DOSSIER & SERVICE LEDGER (INTERACTIVE AWWWARDS-CALIBER SPECIFICATION STAGE) -->
-      <section class="py-16 md:py-24 bg-gradient-to-b from-white via-blue-50/30 to-white border-t border-slate-100">
+      <!-- MASTER CREATIVE DOSSIER & AI AGENCY SERVICE LEDGER -->
+      <section id="services-showcase" class="py-16 md:py-24 bg-gradient-to-b from-white via-[#F4F8FF] to-white border-t border-blue-100/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
             <div>
-              <span class="text-xs font-black uppercase tracking-widest text-blue-600">Master Service Ledger</span>
-              <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-1">
-                Interactive Technical Dossier
+              <span class="text-xs font-black uppercase tracking-widest text-[#1B56A8]">AI Agency &amp; Creative Suite</span>
+              <h2 class="text-3xl sm:text-4xl font-black text-[#0E2A4A] tracking-tight mt-1">
+                Complete Services &amp; Technical Dossier
               </h2>
               <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-xl">
-                Explore our exact production capabilities, deliverables, and software standards. Click any discipline to inspect live technical specifications.
+                Everything needed to build, automate, and scale a modern business — from AI software &amp; websites to 2D animation ads and 4K post-production.
               </p>
             </div>
 
-            <!-- Dual Category Segmented Control -->
-            <div class="inline-flex p-1.5 rounded-full bg-slate-100 border border-slate-200 shadow-inner">
+            <!-- 3-Pillar Segmented Control -->
+            <div class="inline-flex flex-wrap p-1.5 rounded-2xl sm:rounded-full bg-white border border-blue-100 shadow-sm gap-1">
+              <button 
+                id="dossier-tab-ai" 
+                onclick="switchDossierCategory('ai-agency')" 
+                class="px-4 py-2 rounded-full text-xs font-extrabold transition-all bg-[#0E2A4A] text-white shadow-sm"
+              >
+                AI Agency &amp; Tech (6)
+              </button>
               <button 
                 id="dossier-tab-gd" 
                 onclick="switchDossierCategory('graphic-design')" 
-                class="px-5 py-2 rounded-full text-xs font-extrabold transition-all bg-[#0A2540] text-white shadow-sm"
+                class="px-4 py-2 rounded-full text-xs font-extrabold transition-all text-slate-600 hover:text-slate-900"
               >
                 Graphic Design (6)
               </button>
               <button 
                 id="dossier-tab-ve" 
                 onclick="switchDossierCategory('video-editing')" 
-                class="px-5 py-2 rounded-full text-xs font-extrabold transition-all text-slate-600 hover:text-slate-900"
+                class="px-4 py-2 rounded-full text-xs font-extrabold transition-all text-slate-600 hover:text-slate-900"
               >
                 Video Editing (6)
               </button>
@@ -606,15 +586,15 @@
           </div>
 
           <!-- Ledger Two-Column Split Architecture -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             
             <!-- Left Column: Interactive Service Ledger List -->
-            <div class="lg:col-span-5 bg-white rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-2">
-              <div class="text-xs font-black uppercase tracking-wider text-slate-400 pb-2 border-b border-slate-100 flex items-center justify-between">
+            <div class="lg:col-span-5 bg-white rounded-3xl p-4 sm:p-5 border border-blue-100 shadow-sm space-y-2">
+              <div class="text-xs font-black uppercase tracking-wider text-slate-400 pb-2 px-1 border-b border-slate-100 flex items-center justify-between">
                 <span>Discipline Index</span>
-                <span>Select to Inspect</span>
+                <span>Tap to Inspect</span>
               </div>
-              <div id="dossier-ledger-list" class="space-y-1 pt-1">
+              <div id="dossier-ledger-list" class="space-y-1.5 pt-1">
                 <!-- Dynamically rendered via app.js renderInteractiveDossier() -->
               </div>
             </div>
@@ -705,7 +685,24 @@
         </div>
       </section>
 
+      <!-- CO-FOUNDERS & CORE LEADERSHIP SECTION -->
+      <section id="founders-section" class="py-16 md:py-24 bg-[#F4F8FF] border-t border-blue-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-black uppercase tracking-widest text-[#1B56A8]">Agency Leadership</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-[#0E2A4A] tracking-tight mt-1">
+              Meet Our Core Co-Founders
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2">
+              Powered by three specialized leads combining Full-Stack AI Engineering, Graphic Design, and 2D Animation.
+            </p>
+          </div>
 
+          <div id="founders-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Dynamically populated via app.js renderFoundersSection() -->
+          </div>
+        </div>
+      </section>
 
     </div>
 
@@ -735,72 +732,74 @@
 
 
     <!-- ========================================================
-         VIEW 3: DEDICATED SERVICES PAGE (ALL 12 SERVICES)
+         VIEW 3: DEDICATED SERVICES PAGE (ALL 18 SERVICES)
          ======================================================== -->
-    <div id="view-services" class="page-view hidden py-16 md:py-24 bg-white min-h-screen">
+    <div id="view-services" class="page-view hidden py-16 md:py-24 bg-[#F8FBFF] min-h-screen">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="text-center max-w-3xl mx-auto mb-16">
-          <span class="text-xs font-black uppercase tracking-wider text-blue-600">Full Service Directory</span>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight mt-1">
-            12 Dedicated Creative Disciplines
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="text-xs font-black uppercase tracking-wider text-[#1B56A8]">Full Agency Directory</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0E2A4A] tracking-tight mt-1">
+            AI Agency &amp; Creative Disciplines
           </h2>
           <p class="text-slate-600 mt-3 text-sm sm:text-base">
-            Structured into 2 specialized suites: 6 Graphic Design and 6 Video Editing disciplines. Direct booking available via WhatsApp.
+            Structured into 3 specialized suites: AI Agency &amp; Tech, Graphic Design, and Video Editing. Direct booking available via WhatsApp.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           
-          <!-- Graphic Design Services -->
-          <div class="bg-slate-50/80 rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <!-- AI Agency & Tech Services -->
+          <div class="bg-white rounded-3xl p-6 border border-blue-100 shadow-sm flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between pb-6 border-b border-slate-200 mb-6">
+              <div class="flex items-center justify-between pb-5 border-b border-slate-100 mb-5">
                 <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold">
+                  <div class="w-10 h-10 rounded-xl bg-[#0E2A4A] text-amber-300 flex items-center justify-center font-bold">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-black text-[#0E2A4A]">AI Agency &amp; Tech</h3>
+                    <p class="text-xs font-semibold text-amber-700">6 Core Solutions</p>
+                  </div>
+                </div>
+              </div>
+              <div id="services-ai-list" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- Graphic Design Services -->
+          <div class="bg-white rounded-3xl p-6 border border-blue-100 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-5 border-b border-slate-100 mb-5">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-[#1B56A8] text-white flex items-center justify-center font-bold">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                   </div>
                   <div>
-                    <h3 class="text-xl font-black text-slate-900">Graphic Design Services</h3>
-                    <p class="text-xs font-semibold text-blue-700">6 Dedicated Disciplines</p>
+                    <h3 class="text-lg font-black text-[#0E2A4A]">Graphic Design</h3>
+                    <p class="text-xs font-semibold text-blue-700">6 Disciplines</p>
                   </div>
                 </div>
-                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-800">
-                  CMYK 300 DPI
-                </span>
               </div>
-
-              <div id="services-gd-list" class="space-y-4"></div>
-            </div>
-
-            <div class="mt-6 pt-6 border-t border-slate-200 text-center">
-              <span class="text-xs font-bold text-slate-500">Need bundled graphics? Special pricing available on WhatsApp.</span>
+              <div id="services-gd-list" class="space-y-3"></div>
             </div>
           </div>
 
           <!-- Video Editing Services -->
-          <div class="bg-slate-50/80 rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div class="bg-white rounded-3xl p-6 border border-blue-100 shadow-sm flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between pb-6 border-b border-slate-200 mb-6">
+              <div class="flex items-center justify-between pb-5 border-b border-slate-100 mb-5">
                 <div class="flex items-center gap-3">
                   <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                   </div>
                   <div>
-                    <h3 class="text-xl font-black text-slate-900">Video Editing Services</h3>
-                    <p class="text-xs font-semibold text-indigo-700">6 Dedicated Disciplines</p>
+                    <h3 class="text-lg font-black text-[#0E2A4A]">Video Editing</h3>
+                    <p class="text-xs font-semibold text-indigo-700">6 Disciplines</p>
                   </div>
                 </div>
-                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">
-                  4K LOG ProRes
-                </span>
               </div>
-
-              <div id="services-ve-list" class="space-y-4"></div>
-            </div>
-
-            <div class="mt-6 pt-6 border-t border-slate-200 text-center">
-              <span class="text-xs font-bold text-slate-500">Fast 48-hour delivery available on urgent video assignments.</span>
+              <div id="services-ve-list" class="space-y-3"></div>
             </div>
           </div>
 
@@ -1217,6 +1216,7 @@
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Category:</label>
                 <select id="adm-srv-category" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold bg-white">
+                  <option value="ai-agency">AI Agency &amp; Tech</option>
                   <option value="graphic-design">Graphic Design</option>
                   <option value="video-editing">Video Editing</option>
                 </select>
@@ -1330,7 +1330,10 @@
             <div>
               <div class="text-xl font-black tracking-tight text-white cms-brand-name">SORA LENSWORKS</div>
               <div class="text-xs text-slate-400 font-medium">
-                By <span class="cms-brand-founder">Jyotsna Bhattacharyya</span> &bull; <span class="cms-brand-monogram">JB GFX</span> Studio
+                AI Agency &amp; Creative Studio &bull; <span class="cms-brand-monogram">JB GFX</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1">
+                Co-Founders: Biplob (Website Developer) &bull; Jyotsna Bhattacharyya (Graphic Designer) &bull; Nizamul (2D Animator)
               </div>
             </div>
           </div>
@@ -1390,13 +1393,14 @@
         <p class="text-xs text-slate-400">Enter your secure Administrator ID &amp; Password to unlock the website CMS control panel.</p>
       </div>
 
-      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+      <form onsubmit="handleAdminLogin(event)" autocomplete="off" class="space-y-4">
         <div>
           <label for="login-username" class="block text-xs font-bold text-slate-300 mb-1">Admin ID:</label>
           <input 
             type="text" 
             id="login-username" 
-            placeholder="Default: admin" 
+            placeholder="Enter Admin ID" 
+            autocomplete="off"
             required 
             class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
@@ -1404,13 +1408,24 @@
 
         <div>
           <label for="login-password" class="block text-xs font-bold text-slate-300 mb-1">Password:</label>
-          <input 
-            type="password" 
-            id="login-password" 
-            placeholder="Default: Sora@2026" 
-            required 
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
+          <div class="relative">
+            <input 
+              type="password" 
+              id="login-password" 
+              placeholder="Enter Password" 
+              autocomplete="current-password"
+              required 
+              class="w-full pl-3.5 pr-14 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <button
+              type="button"
+              id="login-pass-eye"
+              onclick="toggleLoginPassword()"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-700/60"
+            >
+              Show
+            </button>
+          </div>
         </div>
 
         <div id="login-error-msg" class="text-xs font-bold text-red-400 text-center hidden"></div>
